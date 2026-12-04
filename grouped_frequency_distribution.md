@@ -15,4 +15,4 @@ Bu sınıfa ait üst sınır ise $x_{enk}+c$ olarak belirlenir.
 # $$x_{alt}leq x_i<x_{üst}$$
 # koşulu geçerlidir. Son sınıfta ise 
 # $$x_{alt}leq x_i\leq x_{üst}$$
-# koşulu gözününde bulundurulur.
+# koşulu gözününde bulundurulur.k
