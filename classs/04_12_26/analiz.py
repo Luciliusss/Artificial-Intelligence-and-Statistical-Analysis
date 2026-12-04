@@ -56,3 +56,21 @@ print("Fhesap = ", round(Fhesap, 2))
 
 Ftablo = float(stats.f.ppf(1-alfa, sd1, sd2))
 print("Ftablo = ", round(Ftablo, 2))
+
+if Fhesap > Ftablo:
+    karar = "H0 reddedilir"
+else:
+    karar = "H0 reddedilemez"
+
+print(karar)
+
+for i in range(k - 1):
+    for j in range(i + 1, k):
+        fark = abs(Yi[i] / ni[i] - Yi[j]/ni[j])
+        print(LiseTuru[i], "ile", LiseTuru[j], "Arasindaki mutlak fark", fark)
+        LSD = (stats.f.ppf(1 - alfa, 1, sd2)*MSE * (1/ni[i] + 1/ni[j]))**0.05
+        print(LiseTuru[i], "ile", LiseTuru[j], "icin kritik LSD", LSD)
+        if fark > LSD:
+            print(LiseTuru[i], "ile", LiseTuru[j], "Arasinda fark var")
+        else:
+            print(LiseTuru[i], "ile", LiseTuru[j], "Arasinda fark yok")
