@@ -40,8 +40,7 @@ print(ni)
 nj = [0]*c
 for j in range(c):
     for i in range(r):
-        ni[i] += nij[i][j]
-print(ni)
+        nj[j] += nij[i][j]
 print(nj)
 
 # beklenen frekanslari
@@ -52,4 +51,19 @@ for i in range(r):
         mij[i][j] = ni[i] * nj[j] / n
 
 
-# ODEV ki kare toplam kismini ekle
+# Ki-kare toplami, her hucre icin (gozlenen - beklenen)^2 / beklenen
+# formulu uygulanarak hesaplanir. nij gozlenen, mij beklenen frekanstir.
+ki_kare = 0
+for i in range(r):
+    for j in range(c):
+        # Hucrenin ki-kare katkisini toplama ekle.
+        ki_kare += (nij[i][j] - mij[i][j]) ** 2 / mij[i][j]
+
+# Bagimsizlik ki-kare testinde serbestlik derecesi satir ve sutun
+# sayilarindan (r - 1) * (c - 1) seklinde bulunur.
+serbestlik_derecesi = (r - 1) * (c - 1)
+
+# Sonuclari ekrana yazdir.
+print("Beklenen frekanslar:", mij)
+print("Ki-kare test istatistigi:", ki_kare)
+print("Serbestlik derecesi:", serbestlik_derecesi)
