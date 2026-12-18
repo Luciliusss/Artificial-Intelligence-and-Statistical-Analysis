@@ -50,9 +50,12 @@ for i in range(r):
     for j in range(c):
         mij[i][j] = ni[i] * nj[j] / n
 
+        # ODEV ki kare toplam kismini ekle
+
 
 # Ki-kare toplami, her hucre icin (gozlenen - beklenen)^2 / beklenen
 # formulu uygulanarak hesaplanir. nij gozlenen, mij beklenen frekanstir.
+
 ki_kare = 0
 for i in range(r):
     for j in range(c):
